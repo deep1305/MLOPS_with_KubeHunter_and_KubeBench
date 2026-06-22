@@ -4,3 +4,4 @@ logs/
 
 artifacts/processed/
 artifacts/models/
+.venv/
