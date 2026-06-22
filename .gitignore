@@ -4,4 +4,3 @@ logs/
 
 artifacts/processed/
 artifacts/models/
-notebook/*.ipynb_checkpoints/
