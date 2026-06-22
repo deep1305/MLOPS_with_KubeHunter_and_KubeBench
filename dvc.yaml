@@ -1,0 +1,22 @@
+stages:
+  data_preprocessing:
+    cmd: python src/data_processing.py
+    deps:
+      - src/data_processing.py
+      - artifacts/raw/data.csv
+    outs:
+      - artifacts/processed/X_train.pkl
+      - artifacts/processed/X_test.pkl
+      - artifacts/processed/y_train.pkl
+      - artifacts/processed/y_test.pkl
+
+  model_training:
+    cmd: python src/model_training.py
+    deps:
+      - src/model_training.py
+      - artifacts/processed/X_train.pkl
+      - artifacts/processed/X_test.pkl
+      - artifacts/processed/y_train.pkl
+      - artifacts/processed/y_test.pkl
+    outs:
+      - artifacts/models/model.pkl
