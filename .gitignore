@@ -1,3 +1,7 @@
 *.egg-info
 __pycache__
 logs/
+
+artifacts/processed/
+artifacts/models/
+notebook/*.ipynb_checkpoints/

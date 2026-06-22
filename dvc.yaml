@@ -1,6 +1,6 @@
 stages:
   data_preprocessing:
-    cmd: python src/data_processing.py
+    cmd: python -m src.data_processing
     deps:
       - src/data_processing.py
       - artifacts/raw/data.csv
@@ -11,7 +11,7 @@ stages:
       - artifacts/processed/y_test.pkl
 
   model_training:
-    cmd: python src/model_training.py
+    cmd: python -m src.model_training
     deps:
       - src/model_training.py
       - artifacts/processed/X_train.pkl

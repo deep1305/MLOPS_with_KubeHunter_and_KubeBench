@@ -1,0 +1,58 @@
+schema: '2.0'
+stages:
+  data_preprocessing:
+    cmd: python -m src.data_processing
+    deps:
+    - path: artifacts/raw/data.csv
+      hash: md5
+      md5: 38be9d9fce05fc044df3443939cdd18d
+      size: 14239516
+    - path: src/data_processing.py
+      hash: md5
+      md5: 46c827d6c71da1d3c4c89db8e35d07ba
+      size: 4005
+    outs:
+    - path: artifacts/processed/X_test.pkl
+      hash: md5
+      md5: f8f1e77b1b92f799896bb07c55d8a301
+      size: 4159691
+    - path: artifacts/processed/X_train.pkl
+      hash: md5
+      md5: 882d00f439a1cdde95edad926689a3a8
+      size: 16629707
+    - path: artifacts/processed/y_test.pkl
+      hash: md5
+      md5: c86a35f4b7efe5c355865487e19c027f
+      size: 594671
+    - path: artifacts/processed/y_train.pkl
+      hash: md5
+      md5: 8cae8c6246b4ddd15e1a186d081bdd8a
+      size: 2376089
+  model_training:
+    cmd: python -m src.model_training
+    deps:
+    - path: artifacts/processed/X_test.pkl
+      hash: md5
+      md5: f8f1e77b1b92f799896bb07c55d8a301
+      size: 4159691
+    - path: artifacts/processed/X_train.pkl
+      hash: md5
+      md5: 882d00f439a1cdde95edad926689a3a8
+      size: 16629707
+    - path: artifacts/processed/y_test.pkl
+      hash: md5
+      md5: c86a35f4b7efe5c355865487e19c027f
+      size: 594671
+    - path: artifacts/processed/y_train.pkl
+      hash: md5
+      md5: 8cae8c6246b4ddd15e1a186d081bdd8a
+      size: 2376089
+    - path: src/model_training.py
+      hash: md5
+      md5: bdf32a971d99d20fe69b4d5bbcc05cb9
+      size: 2879
+    outs:
+    - path: artifacts/models/model.pkl
+      hash: md5
+      md5: b16c882efc78f6a2de574de1b09f1b4d
+      size: 425534
